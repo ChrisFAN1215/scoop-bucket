@@ -1,0 +1,63 @@
+{
+    "version": "1.5.2",
+    "description": "Free portable raster image editor with layers, brushes, filters, animation and Rhai scripting",
+    "homepage": "https://paintfe.com/",
+    "license": "MIT",
+    "notes": [
+        "The portable executable is unsigned. SmartScreen may show \"Windows protected your PC\"; choose More info, then Run anyway.",
+        "JPEG XL export uses the matching release pack, installed to paintfe_data\\packs\\protocol-1\\jxl. Opening .jxl does not need the pack.",
+        "This install uses portable storage. paintfe_data, paintfe_settings.cfg and paintfe_storage.cfg are kept across Scoop updates."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.2/PaintFE-windows-x64.zip",
+                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.2/PaintFE-pack-jxl-windows-x86_64-v1.5.2.pfepack"
+            ],
+            "hash": [
+                "9a7092d7447634090d0d1de05bcdf0500ff8bd6653dd5f11366373463e271a69",
+                "90d2ce1bb1860bb7abde67afc7a0fb761fb9a7c17e47e2472efa740eb5a0f94d"
+            ],
+            "extract_dir": "PaintFE-windows-x64"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\paintfe_settings.cfg\")) { New-Item \"$dir\\paintfe_settings.cfg\" -ItemType File -Force | Out-Null }",
+        "if (!(Test-Path \"$persist_dir\\paintfe_storage.cfg\")) { Set-Content -LiteralPath \"$dir\\paintfe_storage.cfg\" -Value 'portable' -NoNewline -Encoding ascii }"
+    ],
+    "post_install": [
+        "$pack = Join-Path $dir \"PaintFE-pack-jxl-windows-x86_64-v$version.pfepack\"",
+        "$dest = Join-Path $dir 'paintfe_data\\packs\\protocol-1\\jxl'",
+        "New-Item -ItemType Directory -Force -Path $dest | Out-Null",
+        "Expand-7zipArchive -Path $pack -DestinationPath $dest -Overwrite All",
+        "Remove-Item -LiteralPath $pack, \"$dir\\7zip.log\" -Force -ErrorAction SilentlyContinue"
+    ],
+    "bin": "PaintFE.exe",
+    "shortcuts": [
+        [
+            "PaintFE.exe",
+            "PaintFE"
+        ]
+    ],
+    "persist": [
+        "paintfe_data",
+        "paintfe_settings.cfg",
+        "paintfe_storage.cfg"
+    ],
+    "checkver": {
+        "github": "https://github.com/kylejckson/PaintFE"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/kylejckson/PaintFE/releases/download/v$version/PaintFE-windows-x64.zip",
+                    "https://github.com/kylejckson/PaintFE/releases/download/v$version/PaintFE-pack-jxl-windows-x86_64-v$version.pfepack"
+                ]
+            }
+        },
+        "hash": {
+            "url": "https://github.com/kylejckson/PaintFE/releases/download/v$version/checksums-SHA256.txt"
+        }
+    }
+}
