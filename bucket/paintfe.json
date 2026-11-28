@@ -1,5 +1,5 @@
 {
-    "version": "1.5.2",
+    "version": "1.5.5",
     "description": "Free portable raster image editor with layers, brushes, filters, animation and Rhai scripting",
     "homepage": "https://paintfe.com/",
     "license": "MIT",
@@ -11,12 +11,12 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.2/PaintFE-windows-x64.zip",
-                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.2/PaintFE-pack-jxl-windows-x86_64-v1.5.2.pfepack"
+                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.5/PaintFE-windows-x64.zip",
+                "https://github.com/kylejckson/PaintFE/releases/download/v1.5.5/PaintFE-pack-jxl-windows-x86_64-v1.5.5.pfepack"
             ],
             "hash": [
-                "9a7092d7447634090d0d1de05bcdf0500ff8bd6653dd5f11366373463e271a69",
-                "90d2ce1bb1860bb7abde67afc7a0fb761fb9a7c17e47e2472efa740eb5a0f94d"
+                "c714c569a9d0d421d14e0ed5cc44594891cc5c23e2ec345b1d2e3e683dd04561",
+                "07f45cdf709b633ec09adc4c6e723f94e0fcef8391ec1d51e7ce71e094aec77a"
             ],
             "extract_dir": "PaintFE-windows-x64"
         }
